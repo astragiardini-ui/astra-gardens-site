@@ -509,9 +509,18 @@ def piede(home=True):
 
 def riga_legale(privacy_href):
     """Riga legale in fondo a OGNI pagina, 404 compresa (verifica legale 14/10/2026): denominazione come in
-    VIES, sede (pubblica dal 15/10/2026, decisione di Francesco), P.IVA, REA e link alla privacy."""
+    VIES, sede (pubblica dal 15/10/2026, decisione di Francesco), P.IVA, REA, titolo e numero di iscrizione
+    all'albo (D.Lgs. 70/2003 art. 7 c. 1 lett. f; Francesco 05/11/2026) e link alla privacy.
+    Il titolo e' diviso in pezzi non spezzabili: su un telefono la riga va a capo fra un pezzo e l'altro,
+    senza uscire dallo schermo. Deve restare uguale a «Chi siamo» e al piede dei preventivi."""
     return ('<span class="intero">%s ·</span> <span class="intero">%s ·</span> <span class="intero">P.IVA %s ·</span> '
-            '<span class="intero">REA %s ·</span> <a class="intero" href="%s">Privacy</a>'
+            '<span class="intero">REA %s ·</span> '
+            '<span class="intero">Perito agrario laureato</span> '
+            '<span class="intero">iscritto al Collegio dei Periti Agrari</span> '
+            '<span class="intero">e dei Periti Agrari Laureati</span> '
+            '<span class="intero">di Brescia, Mantova, Cremona e Sondrio,</span> '
+            '<span class="intero">n. 714 ·</span> '
+            '<a class="intero" href="%s">Privacy</a>'
             % (e(DENOMINAZIONE), e(INDIRIZZO), PIVA, REA, privacy_href))
 
 
