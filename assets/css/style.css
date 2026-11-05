@@ -237,20 +237,25 @@ body.menu-aperto { position: fixed; left: 0; right: 0; width: 100%; overflow: hi
   pointer-events: none; animation: copertina-via .3s ease 10s forwards;
 }
 .js .hero__copertina img {
-  position: absolute; left: 50%; top: 50%; width: var(--logo-w); height: auto;
-  transform: translate(-50%, calc(var(--logo-w) * -0.1023)); opacity: 0;
+  position: absolute; left: 50%; top: var(--logo-top); width: var(--logo-w); height: auto;
+  transform: translateX(-50%); opacity: 0;
   animation: copertina-logo .5s ease .5s forwards;
 }
 .hero__schermo.scoperto .hero__copertina { animation: none; opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility 0s linear .3s; }
 @keyframes copertina-via { to { opacity: 0; visibility: hidden; } }
 @keyframes copertina-logo { to { opacity: 1; } }
-/* LOGO AL CENTRO E GRANDE (Francesco 05/11/2026: «all'apertura la scritta Astra Gardens al centro e in grande, sia da
-   telefono sia da pc»). La larghezza del logo è una sola (--logo-w) e il suo centro cade sul centro dell'apertura:
-   il gruppo parte da metà altezza e sale di mezzo logo (altezza = larghezza × 131/640, metà = 0,1023). La copertina
-   verde usa le stesse due misure, così il logo non salta quando il video parte. Pillola e frase stanno sotto. */
-.hero__schermo { --logo-w: min(78vw, 420px); }
+/* LOGO GRANDE, AL CENTRO IN ORIZZONTALE E APPENA SOPRA IL DETTAGLIO DELL'APE (Francesco 05/11/2026: «all'apertura la
+   scritta Astra Gardens al centro e in grande, sia da telefono sia da pc», poi «non ci avevo fatto caso, mettilo
+   appena sopra»). Il primo video ha l'ape su un geranio: misurato sui fotogrammi, il fiore comincia al 38% dell'altezza
+   sul telefono e al 54% sul computer. Logo, pillola (e frase a computer) stanno tutti SOPRA quel punto: --fondo è la
+   linea dove finisce il gruppo, --sotto l'altezza di ciò che sta sotto il logo. Il bordo alto del logo (--logo-top) si
+   ricava da lì, uguale per il gruppo vero e per la copertina verde, così il logo non salta quando parte il video. */
+.hero__schermo {
+  --logo-w: min(78vw, 420px); --sotto: 37.5px; --fondo: 36%;
+  --logo-top: calc(var(--fondo) - var(--logo-w) * 0.2047 - var(--sotto));
+}
 .hero__marchio {
-  position: absolute; left: 0; right: 0; top: 50%; transform: translateY(calc(var(--logo-w) * -0.1023));
+  position: absolute; left: 0; right: 0; top: var(--logo-top);
   z-index: 3; isolation: isolate; display: flex; flex-direction: column; align-items: center;
   gap: 14px; padding: 0 16px; pointer-events: none; text-align: center;
 }
@@ -301,7 +306,7 @@ body.menu-aperto { position: fixed; left: 0; right: 0; width: 100%; overflow: hi
   .hero__schermo { aspect-ratio: var(--ratio-pc); }
   .hero__v[data-set="tel"] { display: none; }
   .hero__v[data-set="pc"] { display: block; }
-  .hero__schermo { --logo-w: clamp(360px, 40vw, 720px); }
+  .hero__schermo { --logo-w: clamp(360px, 40vw, 720px); --sotto: 45.5px; --fondo: 52%; }
   .hero__marchio { gap: 18px; }
   .hero__marchio img { filter: drop-shadow(0 2px 14px rgba(0, 0, 0, .5)); }
   .hero__pillola { padding: 5px 15px; font-size: 11px; letter-spacing: .2em; }
@@ -318,6 +323,10 @@ body.menu-aperto { position: fixed; left: 0; right: 0; width: 100%; overflow: hi
   .hero__punti { left: auto; right: 22px; bottom: 26px; justify-content: flex-end; }
   .hero__punto { padding: 10px; }
   .hero__punto::before { width: 9px; height: 9px; }
+}
+/* a computer la frase sta sotto la pillola: il gruppo è più alto, e il logo sale di quanto serve per restare sopra l'ape */
+@media (min-width: 900px) and (min-aspect-ratio: 1 / 1) {
+  .hero__schermo { --sotto: calc(63.5px + 2.8 * clamp(15px, 1.15vw, 18px)); }
 }
 
 /* ---------- introduzione ---------- */
