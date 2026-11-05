@@ -88,7 +88,7 @@ DENOMINAZIONE = "Astra Gardens di Guizzardi Francesco"
 # Avviso sotto ogni immagine di progetto fatta con l'IA (Codice del Consumo art. 21, AI Act art. 50)
 AVVISO_RENDER = ("Il render è un'immagine indicativa: forme, colori e dimensioni delle piante reali possono differire, "
                  "soprattutto nei primi mesi.")
-VERSIONE = "20261021a"
+VERSIONE = "20261105b"
 VERIFICA_GOOGLE = "googledb139c8fc3e627f5.html"
 # Quando la pagina usa i video orizzontali (computer, tablet, telefono girato): stessa regola in CSS e JS.
 MQ_PC = "(min-width: 900px), (orientation: landscape)"
@@ -560,7 +560,7 @@ def hero():
             video.append('      <video class="hero__v" data-set="pc" data-src="%s.mp4"%s data-poster="%s-poster.webp" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-alt="%s"></video>'
                          % (b, extra, b, e(alt)))
     logo = ('<picture><source type="image/webp" srcset="assets/img/logo-bianco-640.webp 640w, assets/img/logo-bianco-960.webp 960w, '
-            'assets/img/logo-bianco-1400.webp 1400w" sizes="(min-width: 900px) clamp(200px, 23vw, 360px), 176px">'
+            'assets/img/logo-bianco-1400.webp 1400w" sizes="(min-width: 900px) clamp(360px, 40vw, 720px), (orientation: landscape) clamp(360px, 40vw, 720px), min(78vw, 420px)">'
             '<img src="assets/img/logo-bianco-640.png" alt="%s" width="640" height="131"></picture>')
     return """  <section class="hero" id="inizio" aria-label="I nostri giardini in video">
     <div class="hero__schermo" data-hero data-mq="%(mq)s" data-mq-tel="%(mqtel)s" style="--ratio-tel: %(wt)d / %(ht)d; --ratio-pc: %(wp)d / %(hp)d">

@@ -237,15 +237,22 @@ body.menu-aperto { position: fixed; left: 0; right: 0; width: 100%; overflow: hi
   pointer-events: none; animation: copertina-via .3s ease 10s forwards;
 }
 .js .hero__copertina img {
-  position: absolute; left: 50%; top: 18px; width: 176px; height: auto; transform: translateX(-50%); opacity: 0;
+  position: absolute; left: 50%; top: 50%; width: var(--logo-w); height: auto;
+  transform: translate(-50%, calc(var(--logo-w) * -0.1023)); opacity: 0;
   animation: copertina-logo .5s ease .5s forwards;
 }
 .hero__schermo.scoperto .hero__copertina { animation: none; opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility 0s linear .3s; }
 @keyframes copertina-via { to { opacity: 0; visibility: hidden; } }
 @keyframes copertina-logo { to { opacity: 1; } }
+/* LOGO AL CENTRO E GRANDE (Francesco 05/11/2026: «all'apertura la scritta Astra Gardens al centro e in grande, sia da
+   telefono sia da pc»). La larghezza del logo è una sola (--logo-w) e il suo centro cade sul centro dell'apertura:
+   il gruppo parte da metà altezza e sale di mezzo logo (altezza = larghezza × 131/640, metà = 0,1023). La copertina
+   verde usa le stesse due misure, così il logo non salta quando il video parte. Pillola e frase stanno sotto. */
+.hero__schermo { --logo-w: min(78vw, 420px); }
 .hero__marchio {
-  position: absolute; left: 0; right: 0; top: 18px; z-index: 3; isolation: isolate; display: flex; flex-direction: column; align-items: center;
-  gap: 10px; padding: 0 16px; pointer-events: none; text-align: center;
+  position: absolute; left: 0; right: 0; top: 50%; transform: translateY(calc(var(--logo-w) * -0.1023));
+  z-index: 3; isolation: isolate; display: flex; flex-direction: column; align-items: center;
+  gap: 14px; padding: 0 16px; pointer-events: none; text-align: center;
 }
 .hero__marchio > * { animation: entra 1.2s .3s var(--curva) both; }
 /* con la copertina logo e pillola compaiono insieme al video in moto, già al loro posto (niente entrata) */
@@ -253,11 +260,11 @@ body.menu-aperto { position: fixed; left: 0; right: 0; width: 100%; overflow: hi
 /* logo e pillola restano SEMPRE in vista (Francesco 15/10/2026): con il giro ogni 2 secondi niente dissolvenze.
    Dietro, un'ombra radiale leggerissima solo sotto le scritte (niente fasce) per leggerle anche su fiori e facciate */
 .hero__marchio::before {
-  content: ""; position: absolute; left: 50%; top: -24px; z-index: -1; width: min(560px, 120%); height: calc(100% + 56px);
-  transform: translateX(-50%); background: radial-gradient(closest-side, rgba(0, 0, 0, .26), rgba(0, 0, 0, .12) 55%, rgba(0, 0, 0, 0));
+  content: ""; position: absolute; left: 50%; top: -40px; z-index: -1; width: min(680px, 135%); height: calc(100% + 80px);
+  transform: translateX(-50%); background: radial-gradient(closest-side, rgba(0, 0, 0, .32), rgba(0, 0, 0, .15) 55%, rgba(0, 0, 0, 0));
   pointer-events: none;
 }
-.hero__marchio img { width: 176px; height: auto; filter: drop-shadow(0 1px 8px rgba(0, 0, 0, .55)); }
+.hero__marchio img { width: var(--logo-w); height: auto; filter: drop-shadow(0 2px 12px rgba(0, 0, 0, .55)); }
 /* «Progettazione • Realizzazione • Manutenzione» e la frase sotto: niente fasce scure, solo l'ombra morbida del logo */
 .hero__pillola {
   padding: 4px 10px; border: 1px solid rgba(255, 255, 255, .9); border-radius: 999px; color: #fff;
@@ -268,7 +275,7 @@ body.menu-aperto { position: fixed; left: 0; right: 0; width: 100%; overflow: hi
    del primo video, quindi li' resta la sola pillola (misurato sui fotogrammi di tutti i video, 15/10/2026) */
 .hero__sottotitolo {
   display: none; max-width: 560px; color: #fff; line-height: 1.4; text-wrap: balance;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, .5), 0 1px 10px rgba(0, 0, 0, .55); animation-delay: .7s !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .65), 0 1px 10px rgba(0, 0, 0, .75); animation-delay: .7s !important;
 }
 .hero__giu { display: none; }
 @media (max-width: 339.98px) { .hero__pillola { letter-spacing: .1em; } }
@@ -286,7 +293,7 @@ body.menu-aperto { position: fixed; left: 0; right: 0; width: 100%; overflow: hi
 @media (min-width: 900px) and (min-aspect-ratio: 1 / 1) {
   .hero__sottotitolo { display: block; font-size: clamp(15px, 1.15vw, 18px); }
   /* sul computer la frase passa anche su cieli chiari e chiome fitte: ombra un po' più piena, sempre senza fasce */
-  .hero__marchio::before { width: min(820px, 110%); background: radial-gradient(closest-side, rgba(0, 0, 0, .45), rgba(0, 0, 0, .22) 40%, rgba(0, 0, 0, 0) 65%); }
+  .hero__marchio::before { width: min(1200px, 110%); background: radial-gradient(closest-side, rgba(0, 0, 0, .45), rgba(0, 0, 0, .22) 40%, rgba(0, 0, 0, 0) 65%); }
 }
 @keyframes dondola { 0%, 100% { transform: none; } 50% { transform: translateY(4px); } }
 @keyframes entra { from { opacity: 0; transform: translateY(-12px) scale(.98); } to { opacity: 1; transform: none; } }
@@ -294,9 +301,9 @@ body.menu-aperto { position: fixed; left: 0; right: 0; width: 100%; overflow: hi
   .hero__schermo { aspect-ratio: var(--ratio-pc); }
   .hero__v[data-set="tel"] { display: none; }
   .hero__v[data-set="pc"] { display: block; }
-  .hero__marchio { top: 4%; gap: 12px; }
-  .hero__marchio img { width: clamp(200px, 23vw, 360px); filter: drop-shadow(0 2px 12px rgba(0, 0, 0, .5)); }
-  .js .hero__copertina img { top: 4%; width: clamp(200px, 23vw, 360px); }
+  .hero__schermo { --logo-w: clamp(360px, 40vw, 720px); }
+  .hero__marchio { gap: 18px; }
+  .hero__marchio img { filter: drop-shadow(0 2px 14px rgba(0, 0, 0, .5)); }
   .hero__pillola { padding: 5px 15px; font-size: 11px; letter-spacing: .2em; }
   /* freccia rotonda in basso al centro, che porta alla presentazione */
   .hero__giu {
