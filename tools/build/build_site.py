@@ -88,7 +88,7 @@ DENOMINAZIONE = "Astra Gardens di Guizzardi Francesco"
 # Avviso sotto ogni immagine di progetto fatta con l'IA (Codice del Consumo art. 21, AI Act art. 50)
 AVVISO_RENDER = ("Il render è un'immagine indicativa: forme, colori e dimensioni delle piante reali possono differire, "
                  "soprattutto nei primi mesi.")
-VERSIONE = "20261105c"
+VERSIONE = "20261202a"
 VERIFICA_GOOGLE = "googledb139c8fc3e627f5.html"
 # Quando la pagina usa i video orizzontali (computer, tablet, telefono girato): stessa regola in CSS e JS.
 MQ_PC = "(min-width: 900px), (orientation: landscape)"
@@ -257,89 +257,89 @@ STRISCIA_TEL_ORIZZONTALI = [
 # Servizi nell'ordine del lavoro: dalla prima visita alla cura di ogni stagione.
 SERVIZI = [
     ("sopralluogo", "Sopralluogo",
-     "Il lavoro inizia dal tuo giardino: misuriamo lo spazio, guardiamo esposizione, terreno e piante esistenti, e raccogliamo i tuoi desideri.",
+     "Veniamo da te e ascoltiamo i tuoi desideri.",
      "chi-siamo-furgone", "Il furgone Astra Gardens sotto l'arcobaleno, pronto per il sopralluogo", None),
     ("progetto", "Progetto e render",
-     "Disegniamo il giardino su misura e te lo mostriamo con un render realistico: vedi il risultato prima ancora di iniziare.",
+     "Vedi il risultato prima di iniziare.",
      "render-aiuola-progetto", "Render di progetto: aiuola d'ingresso con bordura in corten, graminacee e luci",
      "Immagine di progetto · render IA"),
     ("studio-botanico", "Studio botanico",
-     "Scegliamo con te le piante giuste per luce, terreno e tempo che vuoi dedicare al giardino: belle oggi e sane negli anni.",
+     "Le piante giuste per luce e terreno.",
      "lav-ulivi-rose", "Ulivi, rose e prato: piante scelte per la luce e il terreno del giardino", None),
     ("preventivo", "Preventivo",
-     "Un preventivo scritto e chiaro in ogni voce, con le condizioni nero su bianco prima di iniziare.",
+     "Scritto e chiaro in ogni voce.",
      None, None, None),
     ("realizzazione", "Realizzazione e movimento terra",
-     "Scavi, terra nuova, aiuole, bordure e piantagioni: costruiamo il giardino con mezzi nostri e la nostra squadra.",
+     "Costruiamo il giardino con mezzi nostri.",
      "srv-movimento-terra", "Miniescavatore al lavoro e furgone Astra Gardens sullo sfondo", None),
     ("corten", "Bordure in corten",
-     "Bordure in acciaio corten su misura, fatte dai nostri fabbri di fiducia: linee nette tra prato, aiuole e ghiaia.",
+     "Linee nette tra prato, aiuole e ghiaia.",
      "srv-corten", "Bordura circolare in corten saldata su misura intorno a un albero", None),
     ("opere", "Opere in ferro e lavori edili",
-     "Recinzioni, cancelli, muretti, scalini e vialetti: con i nostri artigiani di fiducia portiamo a termine anche le opere intorno al verde.",
+     "Recinzioni, cancelli, muretti e vialetti, con i nostri artigiani di fiducia.",
      None, None, None),
     ("prati", "Prati in zolla",
-     "Terreno preparato e livellato, zolle posate con cura: un prato verde e uniforme.",
+     "Un prato verde e uniforme, subito.",
      "srv-prato", "Prato in zolla appena posato tra bossi e vialetti", None),
     ("sintetico", "Erba sintetica",
-     "Posa di erba sintetica di qualità per terrazzi, zone d'ombra e bordi piscina sempre verdi.",
+     "Sempre verde su terrazzi e bordi piscina.",
      "lav-erba-buddha", "Prato sintetico dal bordo curvo, ghiaia rosa e un'aiuola di ciottoli bianchi con succulente", None),
     ("irrigazione", "Irrigazione automatica",
-     "Impianti a goccia e irrigatori a scomparsa, studiati zona per zona: l'acqua giusta, al momento giusto.",
+     "L'acqua giusta, al momento giusto.",
      "srv-irrigazione", "Scavo stretto e preciso con la catenaria per l'impianto di irrigazione", None),
     ("illuminazione", "Illuminazione",
-     "Luci per vialetti, alberi e aiuole: il giardino si vive anche la sera.",
+     "Il giardino si vive anche la sera.",
      None, None, None),
     ("antizanzare", "Impianto antizanzare",
-     "Impianti a nebulizzazione per vivere il giardino la sera: installiamo noi la rete di tubicini lungo siepe e recinzione, fissata con fascette e tasselli.",
+     "Installiamo l'impianto a nebulizzazione lungo siepe e recinzione.",
      "srv-antizanzare", "Impianto antizanzare: la nebulizzazione lungo la siepe", None),
     ("arredo", "Arredo e complementi",
-     "Fioriere, vasi, bordure e complementi scelti insieme a te per completare il progetto.",
+     "Fioriere, vasi e complementi scelti insieme a te.",
      "lav-ghiaia-pergola", "Ghiaia bianca, prato, pergola e piante in vaso a completare il giardino", None),
     ("potature", "Potature e tree climbing",
-     "Saliamo sulla pianta con funi e imbrago o con la piattaforma aerea, e potiamo con tagli puliti che rispettano la forma naturale.",
+     "Tagli puliti, con funi o piattaforma aerea.",
      "srv-alberi", "Giardiniere in tree climbing tra i rami di una grande magnolia", None),
     ("abbattimenti", "Abbattimenti controllati",
-     "Alberi alti smontati a sezioni, in sicurezza, anche negli spazi più stretti, con il cantiere lasciato pulito.",
+     "Alberi alti smontati a sezioni, in sicurezza.",
      "srv-abbattimenti", "Abbattimento controllato: il tronco viene ridotto a sezioni dall'alto", None),
     ("ulivi", "Cura degli ulivi",
-     "Potatura a vaso e forme ornamentali come il pon pon, per ulivi sani ed eleganti.",
+     "Potatura a vaso e forme ornamentali.",
      "srv-ulivi", "Ulivo ornamentale potato nella forma a pon pon", None),
     ("robot", "Robot rasaerba",
-     "Installazione e cavo perimetrale: il prato si taglia da solo, ogni giorno, in silenzio.",
+     "Il prato si taglia da solo, ogni giorno.",
      "srv-robot", "Robot rasaerba sul prato tra gli ulivi", None),
     ("manutenzione", "Manutenzione",
-     "Prato, siepi, aiuole e pulizia con un calendario su misura: il tuo giardino resta curato in ogni stagione.",
+     "Il tuo giardino curato in ogni stagione.",
      "srv-siepi", "Siepe potata con cura lungo il prato", None),
 ]
 
 PROGETTI = [
     ("lav-uliveto-collina", "Uliveto in collina",
-     "Prato nuovo, un'aiuola di rose e ulivi messi a dimora con i tutori: un giardino che si apre sul paesaggio.",
+     "Prato nuovo, rose e ulivi.",
      "Giardino in collina con prato nuovo, rose e ulivi con i tutori, e il furgone Astra Gardens"),
     ("lav-erba-sintetica", "Prato sintetico e aiuola minerale",
-     "Ciottoli di marmo bianco, un acero giapponese e una siepe di tassi: verde tutto l'anno e facile da curare.",
+     "Verde tutto l'anno.",
      "Erba sintetica e ciottoli di marmo bianco con un acero giapponese e una siepe di tassi"),
     ("lav-aiuola-ghiaia", "Aiuola minerale",
-     "Graminacee, echinacee e rosmarino strisciante su ghiaia bianca, con il bordo in tufo: colore per tutta l'estate, pensata per il sole pieno.",
+     "Colore per tutta l'estate.",
      "Aiuola su ghiaia bianca con graminacee, echinacee, rosmarino strisciante e bordo in tufo"),
     ("foto-furgone", "Vista sulle colline",
-     "Un giardino con piscina che si apre sul paesaggio: prato, graminacee e bordure curate per valorizzare la vista.",
+     "Prato, graminacee e bordure curate.",
      "Giardino con piscina, prato e graminacee affacciato sulle colline, con il furgone Astra Gardens"),
     ("lav-corten-ghiaia", "Linee in corten",
-     "Bordure in acciaio corten su misura e ghiaia drenante: geometrie pulite, belle in ogni stagione.",
+     "Bordure su misura e ghiaia drenante.",
      "Bordura in corten su misura tra ghiaia drenante e piante"),
     ("lav-cedro", "Il cedro, in sicurezza",
-     "Abbattimento in tree climbing di un cedro alto, smontato a sezioni con funi e imbrago.",
+     "Abbattimento in tree climbing.",
      "Giardiniere in tree climbing sul cedro, con funi e imbrago"),
     ("lav-zolle-siepe", "Un prato nuovo",
-     "Prato in zolla lungo la siepe: terreno livellato e posa curata, per un verde uniforme.",
+     "Prato in zolla lungo la siepe.",
      "Prato in zolla appena posato lungo la siepe"),
     ("lav-ulivo-ponpon", "Ulivi scolpiti",
-     "Potatura ornamentale a pon pon: ulivi trasformati in sculture verdi.",
+     "Potatura ornamentale a pon pon.",
      "Ulivo potato a pon pon in un giardino"),
     ("lav-aiuola-ombra", "Ombra fiorita",
-     "Un'aiuola pensata per la mezz'ombra: piante scelte con cura, pacciamatura e bordo netto.",
+     "Un'aiuola per la mezz'ombra.",
      "Aiuola per la mezz'ombra con pacciamatura e bordo netto"),
 ]
 
@@ -574,7 +574,7 @@ def hero():
       <div class="hero__marchio">
         %(logo)s
         <p class="hero__pillola">Progettazione • Realizzazione • Manutenzione</p>
-        <p class="hero__sottotitolo">Dal 2023 progettiamo, realizziamo e curiamo giardini in tutta la provincia di Brescia, su misura per ogni esigenza e ogni gusto.</p>
+        <p class="hero__sottotitolo">Giardini su misura in tutta la provincia di Brescia.</p>
       </div>
       <div class="hero__punti" role="group" aria-label="Scegli il video"></div>
       <a class="hero__giu" href="#intro" aria-label="Scorri alla presentazione">%(icgiu)s</a>
@@ -591,12 +591,12 @@ def intro():
       <div class="intro__testo">
         <p class="occhiello rivela">Giardinieri a Flero · in tutta la provincia di Brescia</p>
         <h1 id="titolo-intro" class="rivela" style="--ritardo: .1s">Il tuo giardino sempre bello.<br> <em>Ci&nbsp;pensiamo noi.</em></h1>
-        <p class="intro__lead rivela" style="--ritardo: .2s">Una squadra guidata da un perito agrario laureato iscritto all'albo: dal primo sopralluogo alla cura di ogni stagione, il tuo verde è in buone mani.</p>
+        <p class="intro__lead rivela" style="--ritardo: .2s">Una squadra guidata da un perito agrario laureato iscritto all'albo.</p>
         <div class="intro__azioni rivela" style="--ritardo: .3s">
           <a class="btn btn--pieno btn--grande btn--wa" href="%(wa)s" target="_blank" rel="noopener">%(icwa)s<span>Scrivici su WhatsApp</span></a>
           <a class="btn btn--vuoto btn--grande" href="tel:%(tel)s">Chiamaci · %(tel_breve)s</a>
         </div>
-        <p class="intro__nota rivela" style="--ritardo: .4s">Dal 2023 · Flero (BS) · sopralluogo e render prima di iniziare</p>
+        <p class="intro__nota rivela" style="--ritardo: .4s">Dal 2023 · sopralluogo e render prima di iniziare</p>
       </div>
       <div class="intro__media solo-pc rivela" style="--ritardo: .2s">
         %(video)s
@@ -661,7 +661,7 @@ def galleria():
         <p class="pillola">Dai nostri cantieri</p>
         <h2 id="titolo-cantieri">Lasciati ispirare dai nostri giardini.</h2>
       </div>
-      <p class="cantieri__aiuto rivela" style="--ritardo: .15s">Scorri, tocca una foto o un video per vederlo in grande.</p>
+      <p class="cantieri__aiuto rivela" style="--ritardo: .15s">Tocca una foto o un video per vederlo in grande.</p>
     </div>
     <div class="striscia rivela vista-pc" data-striscia tabindex="0" role="region" aria-label="Foto e video dai nostri cantieri, scorrono da soli" style="--h-tel: %(ht)dpx; --h-pc: %(hp)dpx">
       <ul class="striscia__lista" role="list">
@@ -694,9 +694,9 @@ def chi_siamo():
     </div>
     <div class="chi__corpo rivela" style="--ritardo: .2s">
       <div class="chi__paragrafi">
-        <p>Astra Gardens nasce a Flero nel 2023 da un gruppo di diplomati e laureati in agraria. Ci unisce la passione per il verde e un'idea semplice: un giardino deve essere bello, sano e facile da vivere.</p>
-        <p>Ogni progetto parte dall'ascolto: studiamo lo spazio, la luce e il terreno, e prima di iniziare ti mostriamo il risultato con un render. Poi lo realizziamo e lo curiamo nel tempo, stagione dopo stagione.</p>
-        <p>Ti segue un perito agrario laureato iscritto all'albo (n. 714 del Collegio dei Periti Agrari e dei Periti Agrari Laureati di Brescia, Mantova, Cremona e Sondrio). Lavoriamo con una polizza di responsabilità civile verso terzi con massimale di 2 milioni di euro, che comprende potature e abbattimenti: te ne mandiamo la copia quando vuoi.</p>
+        <p>Dal 2023 progettiamo, realizziamo e curiamo giardini belli, sani e facili da vivere.</p>
+        <p>Prima di iniziare vedi il risultato in un render.</p>
+        <p>Ti segue un perito agrario laureato iscritto all'albo, n. 714. Lavoriamo con una polizza di responsabilità civile da 2 milioni di euro.</p>
       </div>
       <a class="link-freccia" href="#servizi">Scopri cosa facciamo%(icfreccia)s</a>
     </div>
@@ -729,7 +729,7 @@ def servizi():
       <div class="servizi__testa rivela">
         <p class="pillola">Servizi</p>
         <h2 id="titolo-servizi">Il tuo giardino dalla A alla Z, chiavi in mano.</h2>
-        <p class="servizi__sotto">Dal sopralluogo alla manutenzione, con la nostra squadra e gli artigiani di fiducia per ferro, opere edili e luci: ti consegniamo il giardino finito.</p>
+        <p class="servizi__sotto">Un solo referente, con la nostra squadra e gli artigiani di fiducia.</p>
       </div>
       <ol class="fisarmonica rivela" role="list" data-fisarmonica style="--ritardo: .1s">
 %(voci)s
@@ -822,16 +822,14 @@ def confronto(oggi, progetto, alt_oggi, alt_progetto, titolo, sx, dx, nota, size
       </figure>""" % (" confronto-box--vero" if vero else "", a["w"], a["h"], e(dx), picture(oggi, alt_oggi, sizes), picture(progetto, alt_progetto, sizes),
                        e(titolo), e(dx.lower()), icona("i-cursore", "icona icona--cursore"), e(sx), e(dx), e(titolo),
                        ('<span class="confronto__didascalia">%s</span>' % e(didascalia)) if didascalia else "", e(nota),
-                       '<span class="avviso-render">%s</span>' % e(AVVISO_RENDER) if "render" in nota else "")
+                       "")
 
 
 CONFRONTI = [
     ("lavoro2-prima", "lavoro2-dopo",
      "Prima: prato secco e spelacchiato, una vecchia siepe di fotinia cresciuta a dismisura e l'albero da frutto al centro",
      "Dopo: prato nuovo in zolla, bordura in acciaio corten e un'aiuola pacciamata con una siepe giovane lungo la recinzione",
-     "Un giardino rinato", "Prima", "Dopo", "Lavoro realizzato · foto vere",
-     "Prato nuovo in zolla, bordura in acciaio corten e una siepe giovane al posto di quella vecchia: lo stesso spazio, "
-     "finalmente da vivere."),
+     "Un giardino rinato", "Prima", "Dopo", "Lavoro realizzato · foto vere"),
     ("lavoro-prima", "lavoro-dopo", "Prima: un grande fico piegato sul giardino, terra spoglia e oggetti accatastati dietro la recinzione",
      "Dopo: aiuola pacciamata con nuove piante, prato e recinzione in ordine",
      "Un giardino trasformato", "Prima", "Dopo", "Lavoro realizzato · foto vere"),
@@ -844,14 +842,10 @@ CONFRONTI = [
     # 15/10/2026: progetto di un cliente (mai il nome ne' il comune), render IA allineati con tools/prima-dopo/render.py
     ("render-giardino-oggi", "render-giardino-progetto", "Oggi: il prato con l'ulivo e la porta da calcio",
      "Progetto: prato nuovo in zolla, l'ulivo al centro e una lagerstroemia in fiore",
-     "Un giardino da vivere", "Oggi", "Progetto", "Immagine di progetto · render IA",
-     "Prato nuovo in zolla, l'ulivo valorizzato al centro e una lagerstroemia che fiorisce per tutta l'estate: "
-     "uno spazio pensato per giocare e stare all'aperto."),
+     "Un giardino da vivere", "Oggi", "Progetto", "Immagine di progetto · render IA"),
     ("render-piscina-oggi", "render-piscina-progetto", "Oggi: l'angolo del prato accanto alla casa",
      "Progetto: piano livellato, bordura in corten e spaccato bianco di Botticino intorno alla piscina",
-     "L'angolo della piscina", "Oggi", "Progetto", "Immagine di progetto · render IA",
-     "Piano livellato, bordura in acciaio corten e spaccato bianco di Botticino: un fondo drenante e luminoso, "
-     "con le lastre per arrivare comodi fino all'acqua."),
+     "L'angolo della piscina", "Oggi", "Progetto", "Immagine di progetto · render IA"),
 ]
 
 
@@ -880,8 +874,9 @@ def prima_dopo():
       <p class="primadopo__aiuto">Trascina il cursore e guarda il giardino cambiare.</p>
     </div>
 %s
+    <div class="contenitore primadopo__avviso rivela"><p class="avviso-render">%s</p></div>
   </section>
-""" % "\n".join(righe)
+""" % ("\n".join(righe), e(AVVISO_RENDER))
 
 
 def zona():
@@ -896,7 +891,7 @@ def zona():
     <div class="contenitore zona__testa">
       <h2 id="titolo-zona" class="rivela">Siamo a Flero. Lavoriamo in tutta la provincia di Brescia.</h2>
       <div class="zona__corpo rivela" style="--ritardo: .15s">
-        <p>Raccontaci il tuo giardino con una foto su WhatsApp: ti rispondiamo con un'idea e fissiamo un sopralluogo.</p>
+        <p>Mandaci una foto del tuo giardino: ti rispondiamo con un'idea.</p>
         <a class="link-freccia" href="%(wa)s" target="_blank" rel="noopener">Scrivici su WhatsApp%(icfreccia)s</a>
         <p class="zona__appuntamento">In sede riceviamo solo su appuntamento.</p>
       </div>

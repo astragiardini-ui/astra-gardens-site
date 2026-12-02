@@ -729,3 +729,6 @@ body.menu-aperto { position: fixed; left: 0; right: 0; width: 100%; overflow: hi
   .fisarmonica__segno::before, .fisarmonica__segno::after, .barra-wa { transition: none; }
   .js .fisarmonica__pannello, .js .aperta .fisarmonica__pannello { transition: none; }
 }
+
+/* avviso del render: una volta sola, in fondo ai confronti (02/12/2026) */
+.primadopo__avviso { margin-top: 24px; }
