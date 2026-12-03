@@ -885,7 +885,7 @@ def manutenzione():
     </div>
     <div class="chi__corpo rivela" style="--ritardo: .2s">
       <div class="chi__paragrafi">
-        <p>Fissiamo insieme il calendario dell'anno: veniamo al momento giusto e il giorno prima ti avvisiamo.</p>
+        <p>Fissiamo insieme il calendario dell'anno e veniamo al momento giusto.</p>
       </div>
       <a class="link-freccia" href="%(wa)s" target="_blank" rel="noopener">Chiedici il tuo calendario%(icfreccia)s</a>
     </div>
