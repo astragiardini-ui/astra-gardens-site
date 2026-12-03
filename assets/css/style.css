@@ -732,3 +732,8 @@ body.menu-aperto { position: fixed; left: 0; right: 0; width: 100%; overflow: hi
 
 /* avviso del render: una volta sola, in fondo ai confronti (02/12/2026) */
 .primadopo__avviso { margin-top: 24px; }
+
+/* manutenzione programmata: come «Chi siamo», foto a destra sul computer (03/12/2026) */
+@media (min-width: 900px) {
+  .chi--specchio { grid-template-columns: minmax(0, 1fr) minmax(0, 430px); grid-template-areas: "testa media" "corpo media"; }
+}

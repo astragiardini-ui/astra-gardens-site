@@ -88,7 +88,7 @@ DENOMINAZIONE = "Astra Gardens di Guizzardi Francesco"
 # Avviso sotto ogni immagine di progetto fatta con l'IA (Codice del Consumo art. 21, AI Act art. 50)
 AVVISO_RENDER = ("Il render è un'immagine indicativa: forme, colori e dimensioni delle piante reali possono differire, "
                  "soprattutto nei primi mesi.")
-VERSIONE = "20261202a"
+VERSIONE = "20261203a"
 VERIFICA_GOOGLE = "googledb139c8fc3e627f5.html"
 # Quando la pagina usa i video orizzontali (computer, tablet, telefono girato): stessa regola in CSS e JS.
 MQ_PC = "(min-width: 900px), (orientation: landscape)"
@@ -435,7 +435,8 @@ def testa(titolo, descrizione, percorso, extra=""):
 
 
 MENU_VOCI = [("cantieri", "Dai nostri cantieri"), ("chi-siamo", "Chi siamo"), ("servizi", "Servizi"),
-             ("lavori", "I nostri lavori"), ("prima-e-dopo", "Prima e dopo"), ("zone", "Dove lavoriamo"),
+             ("lavori", "I nostri lavori"), ("prima-e-dopo", "Prima e dopo"),
+             ("manutenzione", "Manutenzione programmata"), ("zone", "Dove lavoriamo"),
              ("contatti", "Contatti")]
 
 
@@ -696,7 +697,6 @@ def chi_siamo():
       <div class="chi__paragrafi">
         <p>Dal 2023 progettiamo, realizziamo e curiamo giardini belli, sani e facili da vivere.</p>
         <p>Prima di iniziare vedi il risultato in un render.</p>
-        <p>Ti segue un perito agrario laureato iscritto all'albo, n. 714. Lavoriamo con una polizza di responsabilità civile da 2 milioni di euro.</p>
       </div>
       <a class="link-freccia" href="#servizi">Scopri cosa facciamo%(icfreccia)s</a>
     </div>
@@ -825,27 +825,19 @@ def confronto(oggi, progetto, alt_oggi, alt_progetto, titolo, sx, dx, nota, size
                        "")
 
 
+# 03/12/2026, Francesco: restano solo questi tre (tolti «Un giardino trasformato», «Un giardino da vivere» e
+# «L'angolo della piscina»; le loro foto restano in assets/img).
 CONFRONTI = [
     ("lavoro2-prima", "lavoro2-dopo",
      "Prima: prato secco e spelacchiato, una vecchia siepe di fotinia cresciuta a dismisura e l'albero da frutto al centro",
      "Dopo: prato nuovo in zolla, bordura in acciaio corten e un'aiuola pacciamata con una siepe giovane lungo la recinzione",
      "Un giardino rinato", "Prima", "Dopo", "Lavoro realizzato · foto vere"),
-    ("lavoro-prima", "lavoro-dopo", "Prima: un grande fico piegato sul giardino, terra spoglia e oggetti accatastati dietro la recinzione",
-     "Dopo: aiuola pacciamata con nuove piante, prato e recinzione in ordine",
-     "Un giardino trasformato", "Prima", "Dopo", "Lavoro realizzato · foto vere"),
     ("render-aiuola-oggi", "render-aiuola-progetto", "Oggi: l'aiuola d'ingresso prima del progetto",
      "Progetto: aiuola con bordura in corten, graminacee, fioriture e luci",
      "Aiuola d'ingresso", "Oggi", "Progetto", "Immagine di progetto · render IA"),
     ("render-prato-oggi", "render-prato-progetto", "Oggi: il prato davanti a casa prima del progetto",
      "Progetto: prato nuovo con bordura in corten e fioriture",
      "Prato nuovo con bordura in corten", "Oggi", "Progetto", "Immagine di progetto · render IA"),
-    # 15/10/2026: progetto di un cliente (mai il nome ne' il comune), render IA allineati con tools/prima-dopo/render.py
-    ("render-giardino-oggi", "render-giardino-progetto", "Oggi: il prato con l'ulivo e la porta da calcio",
-     "Progetto: prato nuovo in zolla, l'ulivo al centro e una lagerstroemia in fiore",
-     "Un giardino da vivere", "Oggi", "Progetto", "Immagine di progetto · render IA"),
-    ("render-piscina-oggi", "render-piscina-progetto", "Oggi: l'angolo del prato accanto alla casa",
-     "Progetto: piano livellato, bordura in corten e spaccato bianco di Botticino intorno alla piscina",
-     "L'angolo della piscina", "Oggi", "Progetto", "Immagine di progetto · render IA"),
 ]
 
 
@@ -854,7 +846,8 @@ def prima_dopo():
     in fila alla stessa altezza (colonne proporzionali), due per riga; sul telefono uno sotto l'altro."""
     veri = [c for c in CONFRONTI if "foto vere" in c[7]]
     render = [c for c in CONFRONTI if "foto vere" not in c[7]]
-    gruppi = [veri] + [render[k:k + 2] for k in range(0, len(render), 2)]
+    # con tre confronti o meno stanno tutti in una fila (03/12/2026: il giardino rinato da solo restava spostato a sinistra)
+    gruppi = [veri + render] if len(veri + render) <= 3 else [veri] + [render[k:k + 2] for k in range(0, len(render), 2)]
     righe = []
     for gruppo in gruppi:
         if not gruppo:
@@ -877,6 +870,28 @@ def prima_dopo():
     <div class="contenitore primadopo__avviso rivela"><p class="avviso-render">%s</p></div>
   </section>
 """ % ("\n".join(righe), e(AVVISO_RENDER))
+
+
+def manutenzione():
+    """Manutenzione programmata (Francesco 03/12/2026: «aggiungi il nostro discorso di manutenzione programmata»).
+    Stessa impaginazione di «Chi siamo», con la foto a destra sul computer (chi--specchio)."""
+    return """  <section class="chi chi--specchio contenitore" id="manutenzione" aria-labelledby="titolo-manutenzione">
+    <div class="chi__testa rivela">
+      <p class="pillola">Manutenzione programmata</p>
+      <h2 id="titolo-manutenzione">Il tuo giardino curato tutto l'anno.</h2>
+    </div>
+    <div class="chi__media rivela" style="--ritardo: .1s">
+      %(foto)s
+    </div>
+    <div class="chi__corpo rivela" style="--ritardo: .2s">
+      <div class="chi__paragrafi">
+        <p>Fissiamo insieme il calendario dell'anno: veniamo al momento giusto e il giorno prima ti avvisiamo.</p>
+      </div>
+      <a class="link-freccia" href="%(wa)s" target="_blank" rel="noopener">Chiedici il tuo calendario%(icfreccia)s</a>
+    </div>
+  </section>
+""" % {"foto": picture("srv-siepi", "Siepe potata con cura lungo il prato", "(min-width: 900px) 430px, calc(100vw - 40px)"),
+       "wa": wa("vorrei la manutenzione programmata per il mio giardino."), "icfreccia": icona("i-freccia")}
 
 
 def zona():
@@ -919,6 +934,7 @@ def index():
 %(servizi)s
 %(progetti)s
 %(primadopo)s
+%(manutenzione)s
 %(zona)s
 </main>
 %(piede)s
@@ -943,7 +959,7 @@ def index():
 """ % {
         "sprite": SPRITE, "testata": testata(True), "piede": piede(True),
         "hero": hero(), "intro": intro(), "galleria": galleria(), "chi": chi_siamo(), "servizi": servizi(),
-        "progetti": progetti(), "primadopo": prima_dopo(), "zona": zona(),
+        "progetti": progetti(), "primadopo": prima_dopo(), "manutenzione": manutenzione(), "zona": zona(),
         "wa": WA_GENERALE, "icwa": icona("i-wa"), "icx": icona("i-x"), "icsx": icona("i-sx"), "icdx": icona("i-dx"),
         "jsonld": jsonld(), "v": VERSIONE,
     }
