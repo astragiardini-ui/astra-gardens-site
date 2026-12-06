@@ -1107,21 +1107,66 @@
     rivela.forEach(function (el) { osservaRivela.observe(el); });
   }
 
-  /* ---------- Barra WhatsApp sul telefono ----------
-     Compare quando i video d'apertura sono quasi usciti e i pulsanti dell'introduzione non si vedono;
-     sparisce sopra il piè di pagina, che ha già i suoi pulsanti. */
-  var barraWa = doc.querySelector(".barra-wa");
-  if (barraWa) {
-    var aperturaEl = doc.querySelector(".hero"), azioniEl = doc.querySelector(".intro__azioni"), piedeEl = doc.querySelector(".piede");
-    if (haIO && aperturaEl && azioniEl && piedeEl) {
-      var aperturaV = true, azioniV = false, piedeV = false;
-      var aggiornaWa = function () { barraWa.classList.toggle("visibile", !aperturaV && !azioniV && !piedeV); };
-      new IntersectionObserver(function (v) { aperturaV = v[0].isIntersecting && v[0].intersectionRatio > 0.3; aggiornaWa(); },
-        { threshold: [0, 0.3, 0.6, 1] }).observe(aperturaEl);
-      new IntersectionObserver(function (v) { azioniV = v[0].isIntersecting; aggiornaWa(); }).observe(azioniEl);
-      new IntersectionObserver(function (v) { piedeV = v[0].isIntersecting; aggiornaWa(); }).observe(piedeEl);
-    } else {
-      barraWa.classList.add("visibile");
-    }
+  /* ---------- Tasti WhatsApp e Instagram (Francesco 06/12/2026) ----------
+     Nella prima schermata stanno affiancati sotto il fiore dell'ape. Appena si scorre in giù volano a destra in
+     basso e diventano due icone tonde (Instagram sopra, WhatsApp sotto), sempre cliccabili; tornando in cima
+     rifanno il viaggio al contrario e si rimettono al loro posto. Solo transform e misure su due elementi. */
+  var socialHero = doc.querySelector("[data-social-hero]"), socialDock = doc.querySelector("[data-social-dock]");
+  if (socialHero && socialDock) {
+    var inDock = false, voli = [];
+    var coppie = ["ig", "wa"].map(function (k) {
+      return { h: socialHero.querySelector('[data-social="' + k + '"]'), d: socialDock.querySelector('[data-social="' + k + '"]') };
+    });
+    var fermaVoli = function () { voli.forEach(function (x) { x.cancel(); }); voli = []; };
+    var vola = function (versoDock) {
+      fermaVoli();
+      var animabile = !meno.matches && typeof socialDock.animate === "function";
+      if (versoDock) { socialDock.classList.add("attivo"); }
+      if (!animabile) {
+        socialHero.classList.toggle("via", versoDock); socialDock.classList.toggle("attivo", versoDock);
+        return;
+      }
+      /* misure: il tasto grande nella prima schermata (S) e l'icona tonda nel dock (F) */
+      socialHero.classList.remove("via");
+      var misure = coppie.map(function (c) { return { s: c.h.getBoundingClientRect(), f: c.d.getBoundingClientRect() }; });
+      socialHero.classList.add("via");
+      var durata = 650, curva = "cubic-bezier(.22,.8,.24,1)", finiti = 0;
+      coppie.forEach(function (c, i) {
+        var s = misure[i].s, f = misure[i].f, ico = c.d.querySelector(".social-pill__ico"), testo = c.d.querySelector(".social-pill__testo");
+        var icoS = c.h.querySelector(".social-pill__ico").getBoundingClientRect().width;
+        var grande = { width: s.width + "px", height: s.height + "px", padding: "8px 18px 8px 8px",
+          transform: "translate(" + (s.right - f.right) + "px," + (s.bottom - f.bottom) + "px)",
+          backgroundColor: "rgba(255,255,255,.18)", borderColor: "rgba(255,255,255,.55)", boxShadow: "0 8px 28px rgba(0,0,0,.28)" };
+        var tondo = { width: f.width + "px", height: f.height + "px", padding: "0px", transform: "translate(0px,0px)",
+          backgroundColor: "rgba(255,255,255,0)", borderColor: "rgba(255,255,255,0)", boxShadow: "0 8px 28px rgba(0,0,0,0)" };
+        var opz = { duration: durata, easing: curva, fill: "both", delay: versoDock ? i * 60 : (1 - i) * 60 };
+        var k = versoDock ? [grande, tondo] : [tondo, grande];
+        voli.push(c.d.animate(k, opz));
+        var icoK = [{ width: icoS + "px", height: icoS + "px" }, { width: f.width + "px", height: f.height + "px" }];
+        voli.push(ico.animate(versoDock ? icoK : icoK.slice().reverse(), opz));
+        var tK = [{ opacity: 1 }, { opacity: 0, offset: 0.45 }, { opacity: 0 }];
+        voli.push(testo.animate(versoDock ? tK : [{ opacity: 0 }, { opacity: 0, offset: 0.55 }, { opacity: 1 }], opz));
+      });
+      var giro = voli.slice();
+      giro.forEach(function (x) {
+        x.onfinish = function () {
+          if (++finiti < giro.length) { return; }
+          if (!versoDock) { socialHero.classList.remove("via"); socialDock.classList.remove("attivo"); }
+          fermaVoli();
+        };
+      });
+    };
+    var soglia = function () { return Math.min(140, window.innerHeight * 0.18); };
+    var controlla = function () {
+      var giu = (window.pageYOffset || doc.documentElement.scrollTop) > soglia();
+      if (giu !== inDock) { inDock = giu; vola(giu); }
+    };
+    var inAttesa = false;
+    window.addEventListener("scroll", function () {
+      if (inAttesa) { return; }
+      inAttesa = true;
+      window.requestAnimationFrame(function () { inAttesa = false; controlla(); });
+    }, { passive: true });
+    controlla();
   }
 })();

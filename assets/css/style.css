@@ -640,17 +640,63 @@ body.menu-aperto { position: fixed; left: 0; right: 0; width: 100%; overflow: hi
 }
 
 /* ---------- barra WhatsApp sul telefono ---------- */
-.barra-wa {
-  position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
-  padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
-  background: rgba(255, 255, 255, .94); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
-  border-top: 1px solid var(--linea-tenue);
-  transform: translateY(110%); visibility: hidden; transition: transform .35s var(--curva), visibility 0s linear .35s;
+/* ---------- Tasti WhatsApp e Instagram (Francesco 06/12/2026) ----------
+   Nella prima schermata due tasti affiancati sotto il fiore dell'ape; scorrendo in giù main.js li fa scivolare
+   a destra in basso, dove diventano due icone tonde (Instagram sopra, WhatsApp sotto) sempre a portata di pollice. */
+.social-pill {
+  position: relative; display: flex; align-items: center; gap: 10px; box-sizing: border-box; height: 54px;
+  padding: 8px 18px 8px 8px; overflow: hidden; border: 1px solid rgba(255, 255, 255, .55); border-radius: 999px;
+  background: rgba(255, 255, 255, .18); -webkit-backdrop-filter: blur(14px) saturate(1.3); backdrop-filter: blur(14px) saturate(1.3);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, .28); color: #fff; font-family: var(--sans); text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
 }
-.barra-wa.visibile { transform: none; visibility: visible; transition: transform .35s var(--curva), visibility 0s linear 0s; }
-.barra-wa .btn { width: 100%; min-height: 50px; font-size: 16px; }
-@media (min-width: 900px) { .barra-wa { display: none; } }
-.lightbox-aperta .barra-wa { display: none; }
+.social-pill:hover { color: #fff; background: rgba(255, 255, 255, .28); }
+.social-pill:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.social-pill__ico { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; color: #fff; }
+.social-pill__ico .icona { width: 22px; height: 22px; }
+.social-pill--wa .social-pill__ico { background: #25D366; }
+.social-pill--ig .social-pill__ico { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%); }
+.social-pill__testo { flex: none; white-space: nowrap; text-shadow: 0 1px 6px rgba(0, 0, 0, .4); }
+.social-pill__testo b { display: block; font-size: 15px; font-weight: 700; line-height: 1.1; }
+.social-pill__testo small { display: block; font-size: 11.5px; line-height: 1.25; opacity: .92; }
+/* nella prima schermata: in basso, sotto il fiore dell'ape (misurato sui fotogrammi del video, 06/12/2026) */
+.hero__social {
+  position: absolute; left: 0; right: 0; bottom: 6%; z-index: 5; display: flex; justify-content: center; gap: 12px; padding: 0 16px;
+}
+/* sul telefono la prima schermata è più alta di quello che si vede: i tasti salgono quanto basta per stare nel
+   primo colpo d'occhio (40 px sopra il bordo visibile, barre di Safari comprese), sempre sotto il fiore dell'ape */
+@supports (height: 100svh) {
+  @media (max-width: 899.98px) and (orientation: portrait) {
+    .hero__social { bottom: max(6%, calc(100% - 100svh + 105px)); }
+  }
+}
+.hero__social .social-pill { flex: 1 1 0; min-width: 0; max-width: 210px; }
+.hero__social.via { visibility: hidden; }
+/* scorrendo: le due icone tonde in basso a destra */
+.social-dock {
+  position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 30;
+  display: flex; flex-direction: column; align-items: flex-end; gap: 12px; visibility: hidden; pointer-events: none;
+}
+.social-dock.attivo { visibility: visible; }
+.social-dock .social-pill {
+  width: 56px; height: 56px; padding: 0; border-color: transparent; background: transparent; box-shadow: none; pointer-events: auto;
+}
+.social-dock .social-pill__ico { width: 56px; height: 56px; box-shadow: 0 6px 20px rgba(0, 0, 0, .28), 0 0 0 3px #fff; }
+.social-dock .social-pill__ico .icona { width: 30px; height: 30px; }
+.social-dock .social-pill--ig .social-pill__ico .icona { width: 27px; height: 27px; }
+.social-dock .social-pill__testo { opacity: 0; }
+.lightbox-aperta .social-dock, .menu-aperto .social-dock { display: none; }
+/* in fondo alla pagina le due icone non coprono la riga legale né il link alla privacy: sul telefono il piè di pagina
+   finisce sopra di loro */
+@media (max-width: 899.98px) { body:has(.social-dock) .piede { padding-bottom: calc(32px + 140px + env(safe-area-inset-bottom)); } }
+@media (min-width: 900px) {
+  .hero__social { bottom: 12%; gap: 16px; }
+  .hero__social .social-pill { max-width: 250px; height: 60px; }
+  .hero__social .social-pill__ico { width: 44px; height: 44px; }
+  .social-pill__testo b { font-size: 17px; }
+  .social-pill__testo small { font-size: 12.5px; }
+  .social-dock { right: 24px; bottom: 24px; }
+}
 
 /* ---------- foto e video a schermo intero ---------- */
 .lightbox {
@@ -726,7 +772,7 @@ body.menu-aperto { position: fixed; left: 0; right: 0; width: 100%; overflow: hi
   .menu__voci a { opacity: 1; transform: none; }
   .nastro { overflow-x: auto; scrollbar-width: none; }
   .nastro__binario { animation: none; }
-  .fisarmonica__segno::before, .fisarmonica__segno::after, .barra-wa { transition: none; }
+  .fisarmonica__segno::before, .fisarmonica__segno::after { transition: none; }
   .js .fisarmonica__pannello, .js .aperta .fisarmonica__pannello { transition: none; }
 }
 
