@@ -1169,4 +1169,34 @@
     }, { passive: true });
     controlla();
   }
+  /* ---------- Link diretti a WhatsApp e Instagram (Francesco 06/12/2026) ----------
+     «il link lo voglio diretto alla chat wa e al profilo instagram senza click o pulsanti intermedi»: sul telefono
+     si apre l'app (whatsapp://, instagram://) e solo se l'app non c'è, dopo 1,5 s, la pagina web; al computer
+     WhatsApp va dritto alla chat di WhatsApp Web, senza la pagina «Continua alla chat» di wa.me. */
+  var telefono = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var versoApp = function (app, web) {
+    var via = false, segna = function () { via = true; };
+    doc.addEventListener("visibilitychange", segna, { once: true });
+    window.addEventListener("pagehide", segna, { once: true });
+    window.location.href = app;
+    setTimeout(function () { if (!via && !doc.hidden) { window.location.href = web; } }, 1500);
+  };
+  doc.addEventListener("click", function (ev) {
+    var a = ev.target.closest && ev.target.closest('a[href^="https://wa.me/"], a[href^="https://www.instagram.com/"]');
+    if (!a || ev.defaultPrevented || ev.button || ev.metaKey || ev.ctrlKey || ev.shiftKey) { return; }
+    var u; try { u = new URL(a.href); } catch (e) { return; }
+    if (u.hostname === "wa.me") {
+      var numero = u.pathname.replace(/\D/g, ""), testo = u.searchParams.get("text") || "";
+      var q = "phone=" + numero + (testo ? "&text=" + encodeURIComponent(testo) : "");
+      ev.preventDefault();
+      if (telefono) { versoApp("whatsapp://send?" + q, a.href); }
+      else { window.open("https://web.whatsapp.com/send?" + q, "_blank", "noopener"); }
+    } else if (telefono) {
+      var utente = u.pathname.split("/").filter(Boolean)[0];
+      if (!utente) { return; }
+      ev.preventDefault();
+      versoApp("instagram://user?username=" + utente, a.href);
+    }
+  });
 })();
