@@ -708,6 +708,7 @@ def chi_siamo():
     <div class="chi__testa rivela">
       <p class="pillola">Chi siamo</p>
       <h2 id="titolo-chi">Il verde è il nostro mestiere. Flero è casa nostra.</h2>
+      <p class="chi__motto">Pensato con la testa, realizzato con le mani.</p>
     </div>
     <div class="chi__media rivela" style="--ritardo: .1s">
       <div class="solo-tel">%(foto)s</div>

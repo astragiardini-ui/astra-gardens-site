@@ -400,6 +400,11 @@ body.menu-aperto { position: fixed; left: 0; right: 0; width: 100%; overflow: hi
 .chi { padding-block: 56px 48px; display: grid; gap: 22px; grid-template-areas: "testa" "media" "corpo"; }
 .chi__testa { grid-area: testa; display: flex; flex-direction: column; gap: 22px; }
 .chi h2 { font-size: clamp(44px, 3vw + 32px, 76px); line-height: .98; }
+/* il motto di Astra (Francesco 06/12/2026): in Chi siamo, sotto il titolo, come una firma */
+.chi__motto {
+  margin: 0; padding-left: 18px; border-left: 2px solid var(--verde); color: var(--verde);
+  font-family: var(--serif); font-style: italic; font-size: clamp(24px, 1.2vw + 18px, 34px); line-height: 1.15; text-wrap: balance;
+}
 .chi__media { grid-area: media; }
 .chi__media img { width: 100%; height: auto; border-radius: 4px; }
 @media (min-width: 600px) and (max-width: 899.98px) { .chi__media .solo-tel { max-width: 560px; } }
